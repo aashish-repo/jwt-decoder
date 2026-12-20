@@ -41,7 +41,7 @@ npx vercel@48.0.0
 
 ## Get indexed on Google (after Vercel)
 
-1. Deploy and copy your live URL (example: `https://jwtdecoder.vercel.app`).
+1. Deploy and copy your live URL (example: `https://decode-jwt.vercel.app`).
 2. If the URL differs, update `canonical` / `og:url` / JSON-LD in `index.html`, plus `robots.txt` and `sitemap.xml`, then push again.
 3. Add the site in [Google Search Console](https://search.google.com/search-console) (URL prefix).
 4. Submit `https://YOUR-DOMAIN/sitemap.xml`.
