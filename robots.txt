@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://decode-jwt.vercel.app/sitemap.xml
+Sitemap: https://decoderjwt.vercel.app/sitemap.xml
