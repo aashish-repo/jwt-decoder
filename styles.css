@@ -753,9 +753,18 @@ kbd {
     grid-template-columns: 1fr;
   }
 
-  .claim-row {
+  .claim-row,
+  .audit-row {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+  }
+
+  .audit-badge {
+    width: fit-content;
+  }
+
+  .tl-labels {
+    flex-direction: column;
   }
 }
 
