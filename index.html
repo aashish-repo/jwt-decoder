@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Free JWT Decoder Online | Decode JWT Token Header &amp; Payload</title>
+    <title>Free JWT Decoder &amp; Verifier Online | Security Audit + Signature Check</title>
     <meta
       name="description"
-      content="Free online JWT decoder. Paste a JSON Web Token to decode header and payload, inspect claims like exp and iat, and copy JSON — no signup, runs in your browser."
+      content="Free online JWT decoder and verifier. Decode header &amp; payload, verify HS/RS/ES signatures in your browser, run a security audit, and inspect exp/iat — no signup."
     />
     <meta
       name="robots"
@@ -21,11 +21,11 @@
     <meta property="og:site_name" content="JWT Decoder" />
     <meta
       property="og:title"
-      content="Free JWT Decoder Online — Decode Header &amp; Payload"
+      content="Free JWT Decoder &amp; Verifier — Audit + Signature Check"
     />
     <meta
       property="og:description"
-      content="Paste a JWT and instantly decode the header and payload. Inspect exp, iat, and other claims — free, no signup."
+      content="Decode JWTs, verify signatures with a secret or PEM key, and catch alg=none / missing exp issues — all in your browser."
     />
     <meta property="og:url" content="https://decoderjwt.vercel.app/" />
     <meta property="og:locale" content="en_US" />
@@ -33,11 +33,11 @@
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="JWT Decoder Online — Decode JWT Tokens Free"
+      content="JWT Decoder &amp; Verifier Online — Free"
     />
     <meta
       name="twitter:description"
-      content="Free JWT decoder: paste a token, read header &amp; payload, inspect claims. Browser-only."
+      content="Decode, verify signatures, security audit, lifetime timeline. Browser-only."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,20 +55,23 @@
         "name": "JWT Decoder",
         "alternateName": [
           "JWT Token Decoder",
+          "JWT Verifier",
           "Decode JWT Online",
           "JSON Web Token Decoder"
         ],
         "url": "https://decoderjwt.vercel.app/",
-        "description": "Free online JWT decoder. Paste a JSON Web Token to decode the header and payload, inspect claims, and copy JSON in your browser.",
+        "description": "Free online JWT decoder and verifier. Decode header and payload, verify HS/RS/ES signatures, run a security audit, and inspect claims — entirely in your browser.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
         "featureList": [
           "JWT decoder",
-          "Decode JWT header and payload",
-          "Inspect exp, iat, nbf claims",
-          "Strip Bearer prefix",
-          "Copy decoded JSON",
+          "JWT signature verification (HS*, RS*, ES*, PS*)",
+          "Security audit (alg none, missing exp, sensitive claims)",
+          "Lifetime timeline",
+          "Valid-at time simulator",
+          "Color-coded token parts",
+          "Copy Bearer header and share via URL hash",
           "Client-side only — no server upload"
         ],
         "inLanguage": "en",
@@ -95,18 +98,18 @@
           },
           {
             "@type": "Question",
-            "name": "How do I decode a JWT online for free?",
+            "name": "Can I verify a JWT signature online?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Paste your JWT into JWT Decoder and click Decode. The tool runs in your browser — free, with no signup. You can also paste a Bearer token; the prefix is stripped automatically."
+              "text": "Yes. Paste your JWT, then enter an HMAC secret (HS256/384/512) or a PEM public key (RS*/ES*/PS*). Verification uses the Web Crypto API in your browser — the secret and token are not uploaded."
             }
           },
           {
             "@type": "Question",
-            "name": "Does this tool verify the JWT signature?",
+            "name": "What does the security audit check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. This is a decoder only. It shows the signature segment as-is but does not cryptographically verify it. Use your auth library or IdP to verify tokens in production."
+              "text": "It flags risks like alg=none, missing signature, missing exp, very long-lived tokens, nbf after exp, and claim names that look like secrets or PII."
             }
           },
           {
@@ -114,7 +117,7 @@
             "name": "Is my JWT uploaded to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Decoding runs entirely in your browser. Nothing is sent to a backend."
+              "text": "No. Decoding and verification run entirely in your browser. Share links store the token in the URL hash so it never hits the server."
             }
           },
           {
@@ -122,7 +125,7 @@
             "name": "What do exp, iat, and nbf mean in a JWT?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "exp is expiration time, iat is issued-at, and nbf is not-before. They are Unix timestamps (seconds). JWT Decoder shows them as readable dates and relative times."
+              "text": "exp is expiration time, iat is issued-at, and nbf is not-before. They are Unix timestamps (seconds). JWT Decoder shows them as readable dates, a lifetime timeline, and a valid-at simulator."
             }
           },
           {
@@ -130,7 +133,7 @@
             "name": "Can I decode an expired JWT?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Decoding still works for expired tokens. The tool flags when exp is in the past so you can see that the token would be rejected by most APIs."
+              "text": "Yes. Decoding and optional signature verification still work. The tool flags when exp is in the past so you can see that most APIs would reject the token."
             }
           }
         ]
@@ -147,15 +150,14 @@
           <h1 class="brand-name">JWT Decoder</h1>
         </div>
         <p class="tagline">
-          Free online JWT decoder — paste a token, read header &amp; payload,
-          inspect claims.
+          Decode, verify signatures, and audit JWTs — all in your browser.
         </p>
       </header>
 
       <main class="workspace">
         <div class="toolbar">
           <p class="toolbar-note">
-            Client-side only · does not verify signatures
+            Client-side only · secrets never leave this tab
           </p>
           <div class="toolbar-actions">
             <button type="button" class="btn btn-ghost" id="clearBtn">
@@ -166,6 +168,12 @@
             </button>
             <button type="button" class="btn btn-ghost" id="copyPayloadBtn">
               Copy payload
+            </button>
+            <button type="button" class="btn btn-ghost" id="copyBearerBtn">
+              Copy Bearer
+            </button>
+            <button type="button" class="btn btn-ghost" id="shareBtn">
+              Share link
             </button>
             <button type="button" class="btn btn-primary" id="decodeBtn">
               Decode
@@ -189,7 +197,39 @@
           <span id="metaText" class="meta-text"></span>
         </div>
 
+        <section class="verify-box" aria-labelledby="verify-heading">
+          <div class="verify-head">
+            <h2 id="verify-heading" class="panel-title">Verify signature</h2>
+            <label class="valid-at-field">
+              <span>Valid at</span>
+              <input type="datetime-local" id="validAtInput" />
+            </label>
+          </div>
+          <label class="key-shell" for="keyInput">
+            <span class="visually-hidden">Secret or public key</span>
+            <textarea
+              id="keyInput"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="HMAC secret, or -----BEGIN PUBLIC KEY----- … (RS*/ES*/PS*). Binary secrets: base64:… or base64url:…"
+            ></textarea>
+          </label>
+          <div class="verify-actions">
+            <button type="button" class="btn btn-primary" id="verifyBtn">
+              Verify signature
+            </button>
+            <p id="verifyStatus" class="verify-status" role="status">
+              Paste a secret (HS*) or PEM public key (RS*/ES*/PS*), then Verify.
+            </p>
+          </div>
+          <p id="validityOut" class="validity-text"></p>
+        </section>
+
         <div id="results" class="results" hidden>
+          <div id="segmentsOut" class="panel panel-wide"></div>
+          <div id="auditOut" class="panel panel-wide"></div>
+          <div id="timelineOut" class="panel panel-wide" hidden></div>
           <div id="claimsPanel" class="claims-panel" hidden></div>
 
           <div class="panels">
@@ -211,35 +251,38 @@
       </main>
 
       <section class="seo-copy" aria-labelledby="seo-heading">
-        <h2 id="seo-heading">Online JWT decoder for developers</h2>
+        <h2 id="seo-heading">JWT decoder, verifier, and security audit</h2>
         <p>
-          JWT Decoder is a free online JWT token decoder. Paste a JSON Web Token
-          from an API, Authorization header, or cookie, then decode the JWT
-          header and payload to inspect algorithm, subject, expiry, and other
-          claims — without installing anything.
+          JWT Decoder is a free online JWT token decoder and signature verifier.
+          Paste a JSON Web Token, inspect header and payload, verify with an HMAC
+          secret or PEM public key, and catch common footguns — without uploading
+          anything.
         </p>
 
         <h3>What you can do here</h3>
         <ul class="seo-list">
           <li>
-            <strong>Decode JWT online</strong> — base64url-decode header and
-            payload to readable JSON
+            <strong>Decode JWT online</strong> — color-coded header, payload, and
+            signature
           </li>
           <li>
-            <strong>Inspect claims</strong> — see <code>exp</code>,
-            <code>iat</code>, <code>nbf</code> as human-readable times
+            <strong>Verify signature</strong> — HS256/384/512, RS*, ES*, PS* via
+            Web Crypto in your browser
           </li>
           <li>
-            <strong>Bearer tokens</strong> — paste
-            <code>Bearer eyJ...</code> and the prefix is stripped
+            <strong>Security audit</strong> — flags <code>alg=none</code>, missing
+            <code>exp</code>, long-lived tokens, sensitive-looking claims
           </li>
           <li>
-            <strong>Copy JSON</strong> — copy decoded header or payload in one
-            click
+            <strong>Lifetime timeline</strong> — see iat / nbf / exp vs now
           </li>
           <li>
-            <strong>Privacy-first</strong> — decoding stays in your browser; the
-            token is never uploaded
+            <strong>Valid-at simulator</strong> — check time validity at any
+            datetime
+          </li>
+          <li>
+            <strong>Copy Bearer / share link</strong> — share via URL hash so the
+            token never hits a server
           </li>
         </ul>
       </section>
@@ -257,28 +300,28 @@
         </details>
 
         <details>
-          <summary>How do I decode a JWT online for free?</summary>
+          <summary>Can I verify a JWT signature online?</summary>
           <p>
-            Paste your JWT above and click Decode. JWT Decoder runs in your
-            browser — free, with no signup. Bearer prefixes are stripped
-            automatically.
+            Yes. Paste your JWT, then enter an HMAC secret (HS256/384/512) or a
+            PEM public key (RS*/ES*/PS*). Verification uses the Web Crypto API in
+            your browser — the secret and token are not uploaded.
           </p>
         </details>
 
         <details>
-          <summary>Does this tool verify the JWT signature?</summary>
+          <summary>What does the security audit check?</summary>
           <p>
-            No. This is a decoder only. It shows the signature segment as-is but
-            does not cryptographically verify it. Use your auth library or IdP
-            to verify tokens in production.
+            It flags risks like <code>alg=none</code>, missing signature, missing
+            <code>exp</code>, very long-lived tokens, <code>nbf</code> after
+            <code>exp</code>, and claim names that look like secrets or PII.
           </p>
         </details>
 
         <details>
           <summary>Is my JWT uploaded to a server?</summary>
           <p>
-            No. Decoding runs entirely in your browser. Nothing is sent to a
-            backend.
+            No. Decoding and verification run entirely in your browser. Share
+            links store the token in the URL hash so it never hits the server.
           </p>
         </details>
 
@@ -287,24 +330,25 @@
           <p>
             <code>exp</code> is expiration, <code>iat</code> is issued-at, and
             <code>nbf</code> is not-before. They are Unix timestamps in seconds.
-            This tool shows them as readable dates and relative times, and flags
-            expired or not-yet-valid tokens.
+            This tool shows them as readable dates, a lifetime timeline, and a
+            valid-at simulator.
           </p>
         </details>
 
         <details>
           <summary>Can I decode an expired JWT?</summary>
           <p>
-            Yes. Decoding still works. You’ll see a warning when
-            <code>exp</code> is in the past so you know most APIs would reject
-            the token.
+            Yes. Decoding and optional signature verification still work. You’ll
+            see a warning when <code>exp</code> is in the past so you know most
+            APIs would reject the token.
           </p>
         </details>
       </section>
 
       <footer class="footer">
         <p>
-          Tip: <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to decode
+          Tip: <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to decode or
+          verify
         </p>
       </footer>
     </div>
