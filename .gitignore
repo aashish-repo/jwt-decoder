@@ -1,6 +1,9 @@
 .DS_Store
 .vercel
 node_modules/
+.venv/
 .idea/
 .vscode/
 *.log
+_test_shots/
+package-lock.json

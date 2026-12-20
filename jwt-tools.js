@@ -388,7 +388,7 @@
     ES512: { type: "ec", hash: "SHA-512", namedCurve: "P-521" },
   };
 
-  function pemToArrayBuffer(pem) {
+  function pemToBytes(pem) {
     const cleaned = String(pem)
       .replace(/-----BEGIN [^-]+-----/g, "")
       .replace(/-----END [^-]+-----/g, "")
@@ -399,7 +399,7 @@
     for (let i = 0; i < binary.length; i += 1) {
       bytes[i] = binary.charCodeAt(i);
     }
-    return bytes.buffer;
+    return bytes;
   }
 
   function secretToBytes(secret) {
@@ -436,7 +436,7 @@
 
     if (conf.type === "hmac") {
       const bytes = looksLikePem(keyMaterial)
-        ? new Uint8Array(pemToArrayBuffer(keyMaterial))
+        ? pemToBytes(keyMaterial)
         : secretToBytes(keyMaterial);
       return crypto.subtle.importKey(
         "raw",
@@ -453,7 +453,7 @@
       );
     }
 
-    const spki = pemToArrayBuffer(keyMaterial);
+    const spki = pemToBytes(keyMaterial);
     const isCert = /BEGIN CERTIFICATE/i.test(keyMaterial);
 
     if (isCert) {
