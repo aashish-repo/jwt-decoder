@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free JWT Decoder Online | Decode JWT Token Header &amp; Payload</title>
+    <meta
+      name="description"
+      content="Free online JWT decoder. Paste a JSON Web Token to decode header and payload, inspect claims like exp and iat, and copy JSON — no signup, runs in your browser."
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large"
+    />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="theme-color" content="#1a5f7a" />
+    <link rel="canonical" href="https://jwtdecoder.vercel.app/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JWT Decoder" />
+    <meta
+      property="og:title"
+      content="Free JWT Decoder Online — Decode Header &amp; Payload"
+    />
+    <meta
+      property="og:description"
+      content="Paste a JWT and instantly decode the header and payload. Inspect exp, iat, and other claims — free, no signup."
+    />
+    <meta property="og:url" content="https://jwtdecoder.vercel.app/" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="JWT Decoder Online — Decode JWT Tokens Free"
+    />
+    <meta
+      name="twitter:description"
+      content="Free JWT decoder: paste a token, read header &amp; payload, inspect claims. Browser-only."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "JWT Decoder",
+        "alternateName": [
+          "JWT Token Decoder",
+          "Decode JWT Online",
+          "JSON Web Token Decoder"
+        ],
+        "url": "https://jwtdecoder.vercel.app/",
+        "description": "Free online JWT decoder. Paste a JSON Web Token to decode the header and payload, inspect claims, and copy JSON in your browser.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "featureList": [
+          "JWT decoder",
+          "Decode JWT header and payload",
+          "Inspect exp, iat, nbf claims",
+          "Strip Bearer prefix",
+          "Copy decoded JSON",
+          "Client-side only — no server upload"
+        ],
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a JWT decoder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A JWT decoder reads a JSON Web Token (three base64url parts: header, payload, signature) and shows the decoded JSON for the header and payload so you can inspect algorithm, claims, and expiry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I decode a JWT online for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste your JWT into JWT Decoder and click Decode. The tool runs in your browser — free, with no signup. You can also paste a Bearer token; the prefix is stripped automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this tool verify the JWT signature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is a decoder only. It shows the signature segment as-is but does not cryptographically verify it. Use your auth library or IdP to verify tokens in production."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my JWT uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Decoding runs entirely in your browser. Nothing is sent to a backend."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do exp, iat, and nbf mean in a JWT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "exp is expiration time, iat is issued-at, and nbf is not-before. They are Unix timestamps (seconds). JWT Decoder shows them as readable dates and relative times."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I decode an expired JWT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Decoding still works for expired tokens. The tool flags when exp is in the past so you can see that the token would be rejected by most APIs."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1 class="brand-name">JWT Decoder</h1>
+        </div>
+        <p class="tagline">
+          Free online JWT decoder — paste a token, read header &amp; payload,
+          inspect claims.
+        </p>
+      </header>
+
+      <main class="workspace">
+        <div class="toolbar">
+          <p class="toolbar-note">
+            Client-side only · does not verify signatures
+          </p>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" id="clearBtn">
+              Clear
+            </button>
+            <button type="button" class="btn btn-ghost" id="copyHeaderBtn">
+              Copy header
+            </button>
+            <button type="button" class="btn btn-ghost" id="copyPayloadBtn">
+              Copy payload
+            </button>
+            <button type="button" class="btn btn-primary" id="decodeBtn">
+              Decode
+            </button>
+          </div>
+        </div>
+
+        <label class="editor-shell" for="jwtInput">
+          <span class="visually-hidden">JWT input</span>
+          <textarea
+            id="jwtInput"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+          ></textarea>
+        </label>
+
+        <div class="status-bar" role="status" aria-live="polite">
+          <span id="statusText" class="status-text">Ready</span>
+          <span id="metaText" class="meta-text"></span>
+        </div>
+
+        <div id="results" class="results" hidden>
+          <div id="claimsPanel" class="claims-panel" hidden></div>
+
+          <div class="panels">
+            <section class="panel" aria-labelledby="header-heading">
+              <h3 id="header-heading" class="panel-title">Header</h3>
+              <pre id="headerOut" class="code-out"></pre>
+            </section>
+            <section class="panel" aria-labelledby="payload-heading">
+              <h3 id="payload-heading" class="panel-title">Payload</h3>
+              <pre id="payloadOut" class="code-out"></pre>
+            </section>
+          </div>
+
+          <section class="panel panel-wide" aria-labelledby="sig-heading">
+            <h3 id="sig-heading" class="panel-title">Signature</h3>
+            <pre id="signatureOut" class="code-out code-out-sig"></pre>
+          </section>
+        </div>
+      </main>
+
+      <section class="seo-copy" aria-labelledby="seo-heading">
+        <h2 id="seo-heading">Online JWT decoder for developers</h2>
+        <p>
+          JWT Decoder is a free online JWT token decoder. Paste a JSON Web Token
+          from an API, Authorization header, or cookie, then decode the JWT
+          header and payload to inspect algorithm, subject, expiry, and other
+          claims — without installing anything.
+        </p>
+
+        <h3>What you can do here</h3>
+        <ul class="seo-list">
+          <li>
+            <strong>Decode JWT online</strong> — base64url-decode header and
+            payload to readable JSON
+          </li>
+          <li>
+            <strong>Inspect claims</strong> — see <code>exp</code>,
+            <code>iat</code>, <code>nbf</code> as human-readable times
+          </li>
+          <li>
+            <strong>Bearer tokens</strong> — paste
+            <code>Bearer eyJ...</code> and the prefix is stripped
+          </li>
+          <li>
+            <strong>Copy JSON</strong> — copy decoded header or payload in one
+            click
+          </li>
+          <li>
+            <strong>Privacy-first</strong> — decoding stays in your browser; the
+            token is never uploaded
+          </li>
+        </ul>
+      </section>
+
+      <section class="seo-copy faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">JWT decoder FAQ</h2>
+
+        <details>
+          <summary>What is a JWT decoder?</summary>
+          <p>
+            A JWT decoder reads a JSON Web Token (three base64url parts: header,
+            payload, signature) and shows the decoded JSON for the header and
+            payload so you can inspect algorithm, claims, and expiry.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I decode a JWT online for free?</summary>
+          <p>
+            Paste your JWT above and click Decode. JWT Decoder runs in your
+            browser — free, with no signup. Bearer prefixes are stripped
+            automatically.
+          </p>
+        </details>
+
+        <details>
+          <summary>Does this tool verify the JWT signature?</summary>
+          <p>
+            No. This is a decoder only. It shows the signature segment as-is but
+            does not cryptographically verify it. Use your auth library or IdP
+            to verify tokens in production.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is my JWT uploaded to a server?</summary>
+          <p>
+            No. Decoding runs entirely in your browser. Nothing is sent to a
+            backend.
+          </p>
+        </details>
+
+        <details>
+          <summary>What do exp, iat, and nbf mean?</summary>
+          <p>
+            <code>exp</code> is expiration, <code>iat</code> is issued-at, and
+            <code>nbf</code> is not-before. They are Unix timestamps in seconds.
+            This tool shows them as readable dates and relative times, and flags
+            expired or not-yet-valid tokens.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I decode an expired JWT?</summary>
+          <p>
+            Yes. Decoding still works. You’ll see a warning when
+            <code>exp</code> is in the past so you know most APIs would reject
+            the token.
+          </p>
+        </details>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Tip: <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to decode
+        </p>
+      </footer>
+    </div>
+
+    <script src="jwt-tools.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
